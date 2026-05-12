@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ficha do Animal - VET7</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand">
+            VET7
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        Ficha do Animal
+    </h1>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <h3 th:text="${animal.nome}">
+                Nome do Animal
+            </h3>
+
+            <p>
+                <strong>Raça:</strong>
+                <span th:text="${animal.raca}"></span>
+            </p>
+
+            <p>
+                <strong>Idade:</strong>
+                <span th:text="${animal.idade}"></span> anos
+            </p>
+
+            <p>
+                <strong>Peso:</strong>
+                <span th:text="${animal.peso}"></span> kg
+            </p>
+
+            <p>
+                <strong>Finalidade:</strong>
+                <span th:text="${animal.finalidade}"></span>
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Saúde</h5>
+
+                    <p>
+                        Histórico clínico, vacinas e vermifugação.
+                    </p>
+
+                    <span class="badge bg-success">
+                        Em desenvolvimento
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Manejo</h5>
+
+                    <p>
+                        Alimentação, casqueamento e rotina diária.
+                    </p>
+
+                    <span class="badge bg-success">
+                        Em desenvolvimento
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h5>Intercorrências</h5>
+
+                    <p>
+                        Registro de sintomas e observações.
+                    </p>
+
+                    <span class="badge bg-success">
+                        Em desenvolvimento
+                    </span>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="card shadow mt-5">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+            Histórico de Intercorrências
+        </h3>
+
+        <table class="table table-striped">
+
+            <thead class="table-dark">
+            <tr>
+                <th>Data</th>
+                <th>Sintoma</th>
+                <th>Gravidade</th>
+                <th>Observação</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="intercorrencia : ${animal.intercorrencias}">
+
+                <td th:text="${intercorrencia.dataRegistro}"></td>
+
+                <td th:text="${intercorrencia.sintoma}"></td>
+
+                <td>
+                    <span class="badge bg-danger"
+                          th:text="${intercorrencia.gravidade}">
+                    </span>
+                </td>
+
+                <td th:text="${intercorrencia.observacao}"></td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="card shadow mt-5">
+
+    <div class="card-body">
+
+        <h3 class="mb-4">
+            Cuidados e Lembretes
+        </h3>
+
+        <table class="table table-striped">
+
+            <thead class="table-dark">
+            <tr>
+                <th>Tipo</th>
+                <th>Data Prevista</th>
+                <th>Observação</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="cuidado : ${animal.cuidados}">
+                <td th:text="${cuidado.tipo}"></td>
+                <td th:text="${cuidado.dataPrevista}"></td>
+                <td th:text="${cuidado.observacao}"></td>
+                <td>
+                    <span class="badge bg-warning text-dark"
+                          th:if="${!cuidado.concluido}">
+                        Pendente
+                    </span>
+
+                    <span class="badge bg-success"
+                          th:if="${cuidado.concluido}">
+                        Concluído
+                    </span>
+                </td>
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+    <div class="mt-4">
+
+    <a th:href="@{/animais/{id}/intercorrencia/nova(id=${animal.id})}"
+       class="btn btn-danger">
+        Registrar Intercorrência
+    </a>
+    <a th:href="@{/animais/{id}/cuidado/novo(id=${animal.id})}"
+   class="btn btn-success">
+    Registrar Cuidado
+</a>
+
+
+
+    <a href="/animais" class="btn btn-dark">
+        Voltar
+    </a>
+
+
+</div>
+
+</div>
+
+</body>
+</html>

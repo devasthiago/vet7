@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo Cuidado - VET7</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-body p-5">
+
+            <h1 class="mb-4">Registrar Cuidado</h1>
+
+            <p>
+                <strong>Animal:</strong>
+                <span th:text="${animal.nome}">Nome do Animal</span>
+            </p>
+
+            <form th:action="@{'/animais/' + ${animal.id} + '/cuidado'}" method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Tipo de Cuidado</label>
+                    <select name="tipo" class="form-select">
+                        <option>Vacinação</option>
+                        <option>Vermifugação</option>
+                        <option>Casqueamento</option>
+                        <option>Odontologia</option>
+                        <option>Suplementação</option>
+                        <option>Consulta Veterinária</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Data Prevista</label>
+                    <input type="date" name="dataPrevista" class="form-control">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Observação</label>
+                    <textarea name="observacao" class="form-control" rows="4"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success">
+                    Salvar Cuidado
+                </button>
+
+                <a th:href="@{'/animais/' + ${animal.id}}" class="btn btn-dark">
+                    Voltar
+                </a>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
