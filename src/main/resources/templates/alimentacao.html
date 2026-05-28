@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora de Alimentacao - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/feeding-calculator.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Alimentacao</strong>
+            <a class="icon-btn" href="/animais" aria-label="Animais">A</a>
+        </header>
+
+        <article class="tool-hero feed-hero">
+            <span class="eyebrow">Balanca de manejo</span>
+            <h1>Calculadora alimentar</h1>
+            <p>Estimativa diaria por peso, sexo e finalidade do animal.</p>
+        </article>
+
+        <form class="form-card calculator-card" data-feeding-form>
+            <div class="form-grid">
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="peso">Peso vivo kg</label>
+                        <input id="peso" name="peso" type="number" min="100" value="500">
+                    </div>
+                    <div class="field">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo">
+                            <option>Macho</option>
+                            <option>Femea</option>
+                            <option>Castrado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="finalidade">Finalidade</label>
+                    <select id="finalidade" name="finalidade">
+                        <option value="manutencao">Manutencao e bem-estar</option>
+                        <option value="reproducao">Reproducao</option>
+                        <option value="atletaLeve">Atleta em atividade leve</option>
+                        <option value="atletaIntenso">Atleta em atividade intensa</option>
+                        <option value="crescimento">Potros em crescimento</option>
+                    </select>
+                </div>
+                <button class="primary-btn" type="submit">Calcular manejo</button>
+            </div>
+        </form>
+
+        <section class="feed-result" data-feeding-output>
+            <article>
+                <span>Total diario</span>
+                <strong data-feed-total>12,5 kg</strong>
+            </article>
+            <article>
+                <span>Volumoso minimo</span>
+                <strong data-feed-forage>7,5 kg</strong>
+            </article>
+            <article>
+                <span>Concentrado estimado</span>
+                <strong data-feed-concentrate>5,0 kg</strong>
+            </article>
+            <article>
+                <span>Agua por dia</span>
+                <strong data-feed-water>37 a 58 L</strong>
+            </article>
+        </section>
+
+        <section class="panel insight-panel">
+            <h2>Regra usada</h2>
+            <p data-feed-note>2,5% do peso vivo. Divida o concentrado em pelo menos 2 a 3 refeicoes.</p>
+            <p>Use esta balanca como triagem de manejo. Ajustes finos dependem de escore corporal, qualidade do volumoso e avaliacao veterinaria.</p>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="active main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -1,45 +1,150 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#052c24">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="VET7">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/dashboard-config.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
 </head>
-<body class="bg-dark text-light">
-
-<div class="container text-center mt-5">
-
-    <h1 class="display-3 fw-bold text-warning">
-        VET7
-    </h1>
-
-    <p class="lead mt-4">
-        Sistema Inteligente para Gestão do Bem-Estar Animal
-    </p>
-
-    <div class="card bg-secondary mt-5 shadow-lg">
-        <div class="card-body p-5">
-
-            <h3 class="mb-4">
-                Plataforma Integrada para Equinocultura
-            </h3>
-
-            <p>
-                Controle clínico, manejo, alertas veterinários,
-                histórico do animal e gestão inteligente.
-            </p>
-
-            <a href="/dashboard" class="btn btn-warning btn-lg mt-3">
-                Entrar no Sistema
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="logo-mark">V7</span>
+                <span>
+                    <span class="logo-word">Bem-estar equino</span>
+                    <span class="logo-title">VET<span>7</span></span>
+                </span>
             </a>
+            <a class="icon-btn" href="/agenda" aria-label="Agenda">A</a>
+        </header>
 
+        <article class="hero-card">
+            <span class="eyebrow">Manejo e bem-estar</span>
+            <h1>Cuidado diario do plantel</h1>
+            <p>Alimentacao, sinais de bem-estar, consultas, documentos e historico dos animais do usuario.</p>
+        </article>
+
+        <form class="search-box" action="/animais">
+            <input type="search" placeholder="Buscar meus animais, manejo ou documentos">
+            <span>B</span>
+        </form>
+
+        <div class="section-head dashboard-tools">
+                <h2>Painel de manejo</h2>
+            <button type="button" data-toggle-customizer>Personalizar dashboard</button>
         </div>
-    </div>
 
-</div>
+        <section class="metrics" data-dashboard-cards>
+            <article class="metric-card">
+                <span class="metric-label">Plantel total</span>
+                <strong class="metric-value">24</strong>
+                <span class="metric-note">Cadastrados</span>
+            </article>
+        </section>
 
+        <section class="panel dashboard-customizer" data-dashboard-customizer hidden>
+            <div class="customizer-head">
+                <strong data-card-counter>Cards ativos: 4/4</strong>
+                <button type="button" data-reset-suggestion>Usar sugestao</button>
+            </div>
+
+            <div class="field">
+                <label for="perfil-dashboard">Perfil do usuario</label>
+                <select id="perfil-dashboard" data-profile-select>
+                    <option value="padrao">Manejo geral</option>
+                    <option value="manejoDiario">Rotina diaria</option>
+                    <option value="saude">Bem-estar e consultas</option>
+                </select>
+            </div>
+
+            <p class="dashboard-message" data-dashboard-message hidden></p>
+
+            <h3>Cards ativos</h3>
+            <div class="active-card-list" data-active-cards></div>
+
+            <h3>Cards disponiveis</h3>
+            <div class="available-card-list" data-available-cards></div>
+        </section>
+
+        <div class="section-head">
+            <h2>Meus animais</h2>
+            <a href="/animais">Gerenciar</a>
+        </div>
+
+        <section class="animal-list">
+            <a class="animal-card" th:each="animal : ${animais}" th:href="@{/animais/{id}(id=${animal.id})}">
+                <img class="horse-photo" th:src="${animal.foto}" alt="">
+                <span class="animal-info">
+                    <h3 th:text="${animal.nome}">Dash For Me</h3>
+                    <p th:text="${animal.idade + ' - ' + animal.local}">9 anos - Haras Sao Jorge</p>
+                    <p th:text="${animal.cidade}">Fortaleza - CE</p>
+                </span>
+                <span class="card-side">
+                    <span class="status" th:classappend="${animal.status == 'Matriz'} ? ' matrix' : (${animal.status == 'Potro'} ? ' foal' : '')" th:text="${animal.status}">Garanhao</span>
+                </span>
+            </a>
+        </section>
+
+        <div class="section-head">
+            <h2>Documentos recentes</h2>
+            <a href="/documentos">Guardar novo</a>
+        </div>
+        <section class="event-list">
+            <article class="event-card">
+                <span class="status">PDF</span>
+                <span class="event-info">
+                    <h3>Exame clinico - Smart Spook</h3>
+                    <p>Documento salvo no prontuario do animal.</p>
+                </span>
+            </article>
+            <article class="event-card">
+                <span class="status">IMG</span>
+                <span class="event-info">
+                    <h3>Receita alimentar - Dash For Me</h3>
+                    <p>Plano de dieta vinculado ao manejo diario.</p>
+                </span>
+            </article>
+        </section>
+
+        <div class="section-head">
+            <h2>Acoes rapidas</h2>
+        </div>
+        <section class="quick-grid">
+            <a class="quick-action" href="/guias">Guias</a>
+            <a class="quick-action" href="/alimentacao">Alimentacao</a>
+            <a class="quick-action" href="/documentos">Guardar documento</a>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a class="active" href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

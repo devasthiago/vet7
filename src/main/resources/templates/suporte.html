@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suporte - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Suporte</strong>
+            <a class="icon-btn" href="/guias" aria-label="Guias">G</a>
+        </header>
+
+        <article class="tool-hero support-hero">
+            <span class="eyebrow">Ajuda</span>
+            <h1>Suporte ao criador</h1>
+            <p>Tire duvidas sobre manejo, sincronizacao offline e uso da calculadora.</p>
+        </article>
+
+        <section class="support-list">
+            <a class="support-card" href="/guias"><strong>01</strong><span><h2>Guias de manejo</h2><p>Consulte boas praticas e noticias do setor.</p></span></a>
+            <a class="support-card" href="/alimentacao"><strong>02</strong><span><h2>Calculadora</h2><p>Estime alimentacao diaria por finalidade.</p></span></a>
+            <a class="support-card" href="/configuracoes"><strong>03</strong><span><h2>Offline e sincronizacao</h2><p>Veja como demonstrar computacao de borda.</p></span></a>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="active main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

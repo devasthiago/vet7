@@ -11,6 +11,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.Map;
+
 @Controller
 @RequestMapping("/animais")
 public class AnimalController {
@@ -31,7 +33,8 @@ public class AnimalController {
 
     @GetMapping
     public String listar(Model model) {
-        model.addAttribute("animais", repository.findAll());
+        model.addAttribute("animais", DemoData.horses());
+        model.addAttribute("active", "buscar");
         return "animais";
     }
 
@@ -47,10 +50,33 @@ public class AnimalController {
         return "redirect:/animais";
     }
 
+    @GetMapping("/{id}/editar")
+    public String editar(@PathVariable String id, Model model) {
+        model.addAttribute("animal", DemoData.horseById(id));
+        return "animal-editar";
+    }
+
+    @PostMapping("/{id}/editar")
+    public String atualizar(
+            @PathVariable String id,
+            @RequestParam Map<String, String> values
+    ) {
+        DemoData.updateHorse(id, values);
+        return "redirect:/animais";
+    }
+
+    @PostMapping("/{id}/remover")
+    public String remover(@PathVariable String id) {
+        DemoData.removeHorse(id);
+        return "redirect:/animais";
+    }
+
     @GetMapping("/{id}")
-    public String detalhes(@PathVariable Long id, Model model) {
-        Animal animal = repository.findById(id).orElseThrow();
-        model.addAttribute("animal", animal);
+    public String detalhes(@PathVariable String id, Model model) {
+        model.addAttribute("animal", DemoData.horseById(id));
+        model.addAttribute("historico", DemoData.history());
+        model.addAttribute("alertas", DemoData.alerts());
+        model.addAttribute("active", "buscar");
         return "animal-detalhes";
     }
 

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Monitoramento Local - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/edge-dashboard.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="logo-mark">V7</span>
+                <span>
+                    <span class="logo-word">Computacao de borda</span>
+                    <span class="logo-title">Manejo<span>Local</span></span>
+                </span>
+            </a>
+            <a class="icon-btn" href="/agenda" aria-label="Agenda">A</a>
+        </header>
+
+        <article class="hero-card edge-hero">
+            <span class="eyebrow">Artigo aplicado</span>
+            <h1>Bem-estar em tempo real</h1>
+            <p>Sensores no haras processam sinais localmente e geram alertas antes que o problema vire emergencia.</p>
+        </article>
+
+        <section class="edge-status-grid" aria-label="Resumo da borda">
+            <article class="edge-status-card online">
+                <span>Gateway</span>
+                <strong>Online</strong>
+                <small>Latencia local: <b data-edge-latency>18 ms</b></small>
+            </article>
+            <article class="edge-status-card">
+                <span>Escore geral</span>
+                <strong data-welfare-score>91</strong>
+                <small>Bem-estar do plantel</small>
+            </article>
+        </section>
+
+        <section class="edge-pipeline panel">
+            <h2>Fluxo na borda</h2>
+            <div class="pipeline-row">
+                <span>Sensores</span>
+                <strong>Gateway</strong>
+                <span>Alerta</span>
+            </div>
+            <p>Movimento, temperatura, agua e permanencia em baia sao filtrados no proprio haras. A nuvem recebe apenas o resumo e o historico.</p>
+        </section>
+
+        <div class="section-head">
+            <h2>Sinais monitorados</h2>
+            <span class="live-pill" data-edge-tick>Atualizando</span>
+        </div>
+        <section class="edge-signal-list">
+            <article class="edge-signal-card" th:each="sinal : ${sinaisBorda}">
+                <div>
+                    <span class="metric-label" th:text="${sinal.animal}">Dash For Me</span>
+                    <h3 th:text="${sinal.sinal}">Atividade</h3>
+                    <p th:text="${sinal.detalhe}">Padrao compativel com pastejo e descanso.</p>
+                </div>
+                <div class="edge-reading">
+                    <strong th:text="${sinal.valor}">82%</strong>
+                    <span class="status" th:classappend="${sinal.estado == 'Normal'} ? '' : ' warn'" th:text="${sinal.estado}">Normal</span>
+                </div>
+            </article>
+        </section>
+
+        <div class="section-head">
+            <h2>Acao recomendada</h2>
+        </div>
+        <section class="panel recommendation-panel">
+            <strong>Priorizar hidratacao e observacao de Smart Spook</strong>
+            <p>O app combina baixa ingestao de agua, rotina da baia e historico clinico para sugerir uma checagem preventiva.</p>
+            <div class="button-stack">
+                <a class="primary-btn" href="/agenda">Agendar manejo</a>
+                <a class="secondary-btn" href="/atendimento">Registrar avaliacao</a>
+            </div>
+        </section>
+
+        <div class="section-head">
+            <h2>Eventos locais</h2>
+        </div>
+        <section class="event-list">
+            <article class="event-card" th:each="evento : ${eventosBorda}">
+                <span class="status" th:text="${evento.hora}">07:42</span>
+                <span class="event-info">
+                    <h3 th:text="${evento.titulo}">Alerta processado na borda</h3>
+                    <p th:text="${evento.texto}">Gateway cruzou sinais localmente.</p>
+                </span>
+            </article>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

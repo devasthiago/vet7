@@ -1,73 +1,61 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Dashboard VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/dashboard-config.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
 </head>
-<body class="bg-light">
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand mb-0 h1">
-            VET7
-        </span>
-    </div>
-</nav>
-
-<div class="container mt-5">
-
-    <h1 class="mb-4">
-        Dashboard
-    </h1>
-
-    <div class="row">
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <div class="card-body">
-                    <h5>Animais Cadastrados</h5>
-                    <h2 th:text="${totalAnimais}">0</h2>
-                </div>
-            </div>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="brand" href="/">
+                <span class="logo-mark">V7</span>
+                <span>
+                    <span class="logo-word">Bem-estar equino</span>
+                    <span class="logo-title">VET<span>7</span></span>
+                </span>
+            </a>
+            <a class="icon-btn" href="/mensagens" aria-label="Mensagens">M</a>
+        </header>
+        <article class="hero-card">
+            <span class="eyebrow">Haras conectado</span>
+            <h1>Dashboard</h1>
+            <p>Visao geral do manejo, alertas preventivos e saude dos equinos.</p>
+        </article>
+        <section class="metrics" data-dashboard-cards>
+            <article class="metric-card"><span class="metric-label">Plantel total</span><strong class="metric-value">24</strong><span class="metric-note">Cadastrados</span></article>
+        </section>
+        <div class="button-stack">
+            <a class="primary-btn" href="/animais">Abrir demo mobile</a>
         </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <div class="card-body">
-                    <h5>Alertas Pendentes</h5>
-                    <h2 th:text="${totalAlertas}">0</h2>
-                </div>
-            </div>
+    </section>
+    <nav class="tabbar">
+        <a class="active" href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
         </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-                <div class="card-body">
-                    <h5>Intercorrências</h5>
-                    <h2 th:text="${totalIntercorrencias}">0</h2>
-                </div>
-            </div>
-        </div>
-
-    </div>
-<div class="mt-5">
-
-    <a href="/animais" class="btn btn-warning btn-lg">
-        Gerenciar Animais
-    </a>
-
-</div>
-    <div class="mt-5">
-        <a href="/" class="btn btn-dark">
-            Voltar
-        </a>
-    </div>
-
-</div>
-
+    </section>
+</main>
 </body>
 </html>

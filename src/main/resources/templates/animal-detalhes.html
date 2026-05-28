@@ -1,237 +1,121 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ficha do Animal - VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Ficha do Equino - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
 </head>
-<body class="bg-light">
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">
-            VET7
-        </span>
-    </div>
-</nav>
-
-<div class="container mt-5">
-
-    <h1 class="mb-4">
-        Ficha do Animal
-    </h1>
-
-    <div class="card shadow mb-4">
-
-        <div class="card-body">
-
-            <h3 th:text="${animal.nome}">
-                Nome do Animal
-            </h3>
-
-            <p>
-                <strong>Raça:</strong>
-                <span th:text="${animal.raca}"></span>
-            </p>
-
-            <p>
-                <strong>Idade:</strong>
-                <span th:text="${animal.idade}"></span> anos
-            </p>
-
-            <p>
-                <strong>Peso:</strong>
-                <span th:text="${animal.peso}"></span> kg
-            </p>
-
-            <p>
-                <strong>Finalidade:</strong>
-                <span th:text="${animal.finalidade}"></span>
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="row">
-
-        <div class="col-md-4">
-            <div class="card shadow">
-
-                <div class="card-body">
-
-                    <h5>Saúde</h5>
-
-                    <p>
-                        Histórico clínico, vacinas e vermifugação.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
-                </div>
-
+<body>
+<main class="phone-shell">
+    <section class="detail-screen">
+        <article class="detail-hero">
+            <header class="detail-actions">
+                <a class="icon-btn" href="/animais" aria-label="Voltar">V</a>
+                <a class="icon-btn" href="/documentos" aria-label="Documentos">D</a>
+            </header>
+            <div>
+                <span class="eyebrow" th:text="${animal.status}">Saudavel</span>
+                <h1 th:text="${animal.nome}">Dash For Me</h1>
+                <p th:text="${animal.raca + ' - ' + animal.local + ' - ' + animal.cidade}">Quarto de Milha</p>
             </div>
-        </div>
+        </article>
 
-        <div class="col-md-4">
-            <div class="card shadow">
+        <div class="detail-content">
+            <section class="summary-panel panel">
+                <div><strong th:text="${animal.idade}">9 anos</strong><span>Idade</span></div>
+                <div><strong th:text="${animal.peso}">476 kg</strong><span>Peso</span></div>
+                <div><strong>91</strong><span>Bem-estar</span></div>
+            </section>
 
-                <div class="card-body">
-
-                    <h5>Manejo</h5>
-
-                    <p>
-                        Alimentação, casqueamento e rotina diária.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
-                </div>
-
+            <div class="section-head">
+                <h2>Informacoes do animal</h2>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-
-                <div class="card-body">
-
-                    <h5>Intercorrências</h5>
-
-                    <p>
-                        Registro de sintomas e observações.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
+            <section class="panel sale-panel">
+                <div class="spec-list">
+                    <p><span>Pai:</span> <strong th:text="${animal.pai}">Gunner Dun It Again</strong></p>
+                    <p><span>Mae:</span> <strong th:text="${animal.mae}">Arc Custom ChicOlena</strong></p>
+                    <p><span>Avo materno:</span> <strong th:text="${animal.avo}">Smart Chic Olena</strong></p>
+                    <p><span>Registro:</span> <strong th:text="${animal.registro}">P240504</strong></p>
+                    <p><span>Sexo:</span> <strong th:text="${animal.sexo}">Macho</strong></p>
+                    <p><span>Pelagem:</span> <strong th:text="${animal.pelagem}">Alazao</strong></p>
+                    <p><span>Grau de sangue:</span> <strong th:text="${animal.sangue}">Puro de Origem</strong></p>
+                    <p><span>Nascimento:</span> <strong th:text="${animal.nascimento}">10/10/2015</strong></p>
                 </div>
+            </section>
 
+            <div class="section-head">
+                <h2>Manejo alimentar</h2>
             </div>
+            <section class="panel">
+                <div class="spec-list">
+                    <p><span>Manha:</span> <strong>Feno + concentrado balanceado</strong></p>
+                    <p><span>Tarde:</span> <strong>Pastejo monitorado</strong></p>
+                    <p><span>Noite:</span> <strong>Volumoso e agua limpa verificada</strong></p>
+                    <p><span>Observacao:</span> <strong>Acompanhar consumo e escore corporal</strong></p>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <h2>Bem-estar e documentos</h2>
+            </div>
+            <section class="panel">
+                <p>Prontuario centralizado com manejo alimentar, sinais de bem-estar, consultas agendadas e documentos do animal.</p>
+                <div class="button-stack">
+                    <a class="primary-btn" href="/atendimento">Agendar consulta</a>
+                    <a class="secondary-btn" href="/documentos">Guardar documento</a>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <h2>Alertas de manejo</h2>
+            </div>
+            <section class="event-list">
+                <article class="event-card" th:each="alerta : ${alertas}">
+                    <span class="status" th:text="${alerta.data}">Hoje</span>
+                    <span class="event-info">
+                        <h3 th:text="${alerta.tipo}">Vermifugacao</h3>
+                        <p th:text="${alerta.animal + ' - ' + alerta.status}">Dash For Me</p>
+                    </span>
+                </article>
+            </section>
+
+            <div class="section-head">
+                <h2>Linha do tempo</h2>
+            </div>
+            <section class="panel timeline">
+                <article class="timeline-item" th:each="item : ${historico}">
+                    <strong th:text="${item.tipo + ' - ' + item.data}">Consulta clinica</strong>
+                    <p th:text="${item.detalhe}">Exame fisico sem alteracoes relevantes.</p>
+                </article>
+            </section>
         </div>
+    </section>
 
-    </div>
-    <div class="card shadow mt-5">
-
-    <div class="card-body">
-
-        <h3 class="mb-4">
-            Histórico de Intercorrências
-        </h3>
-
-        <table class="table table-striped">
-
-            <thead class="table-dark">
-            <tr>
-                <th>Data</th>
-                <th>Sintoma</th>
-                <th>Gravidade</th>
-                <th>Observação</th>
-            </tr>
-            </thead>
-
-            <tbody>
-
-            <tr th:each="intercorrencia : ${animal.intercorrencias}">
-
-                <td th:text="${intercorrencia.dataRegistro}"></td>
-
-                <td th:text="${intercorrencia.sintoma}"></td>
-
-                <td>
-                    <span class="badge bg-danger"
-                          th:text="${intercorrencia.gravidade}">
-                    </span>
-                </td>
-
-                <td th:text="${intercorrencia.observacao}"></td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <div class="card shadow mt-5">
-
-    <div class="card-body">
-
-        <h3 class="mb-4">
-            Cuidados e Lembretes
-        </h3>
-
-        <table class="table table-striped">
-
-            <thead class="table-dark">
-            <tr>
-                <th>Tipo</th>
-                <th>Data Prevista</th>
-                <th>Observação</th>
-                <th>Status</th>
-            </tr>
-            </thead>
-
-            <tbody>
-
-            <tr th:each="cuidado : ${animal.cuidados}">
-                <td th:text="${cuidado.tipo}"></td>
-                <td th:text="${cuidado.dataPrevista}"></td>
-                <td th:text="${cuidado.observacao}"></td>
-                <td>
-                    <span class="badge bg-warning text-dark"
-                          th:if="${!cuidado.concluido}">
-                        Pendente
-                    </span>
-
-                    <span class="badge bg-success"
-                          th:if="${cuidado.concluido}">
-                        Concluído
-                    </span>
-                </td>
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-
-
-</div>
-
-    <div class="mt-4">
-
-    <a th:href="@{/animais/{id}/intercorrencia/nova(id=${animal.id})}"
-       class="btn btn-danger">
-        Registrar Intercorrência
-    </a>
-    <a th:href="@{/animais/{id}/cuidado/novo(id=${animal.id})}"
-   class="btn btn-success">
-    Registrar Cuidado
-</a>
-
-
-
-    <a href="/animais" class="btn btn-dark">
-        Voltar
-    </a>
-
-
-</div>
-
-</div>
-
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a class="active" href="/animais"><strong>A</strong><span>Animais</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/documentos"><strong>D</strong><span>Docs</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options app-menu">
+            <a href="/guias"><strong>G</strong><span>Guias</span></a>
+            <a href="/alimentacao"><strong>A</strong><span>Alimentacao</span></a>
+            <a href="/animais"><strong>AN</strong><span>Animais</span></a>
+            <a href="/documentos"><strong>D</strong><span>Documentos</span></a>
+            <a href="/perfil"><strong>P</strong><span>Perfil</span></a>
+            <a href="/suporte"><strong>S</strong><span>Suporte</span></a>
+            <a href="/configuracoes"><strong>C</strong><span>Configuracoes</span></a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

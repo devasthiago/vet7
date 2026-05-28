@@ -1,0 +1,25 @@
+{
+    "name": "VET7 - Bem-estar Equino",
+    "short_name": "VET7",
+    "description": "Sistema inteligente para gestao integrada do bem-estar equino.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#f4f7f5",
+    "theme_color": "#052c24",
+    "icons": [
+        {
+            "src": "/img/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/img/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
