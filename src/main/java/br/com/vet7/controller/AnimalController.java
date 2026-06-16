@@ -8,8 +8,14 @@ import br.com.vet7.repository.CuidadoRepository;
 import br.com.vet7.repository.IntercorrenciaRepository;
 
 import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 @Controller
 @RequestMapping("/animais")
@@ -30,8 +36,13 @@ public class AnimalController {
     }
 
     @GetMapping
-    public String listar(Model model) {
-        model.addAttribute("animais", repository.findAll());
+    public String listar(@RequestParam(required = false) String q, Model model) {
+        List<Animal> animais = q == null || q.isBlank()
+                ? repository.findAll()
+                : repository.findByNomeContainingIgnoreCaseOrRacaContainingIgnoreCaseOrPropriedadeContainingIgnoreCase(q, q, q);
+        model.addAttribute("animais", animais);
+        model.addAttribute("busca", q);
+        model.addAttribute("active", "buscar");
         return "animais";
     }
 
@@ -51,7 +62,55 @@ public class AnimalController {
     public String detalhes(@PathVariable Long id, Model model) {
         Animal animal = repository.findById(id).orElseThrow();
         model.addAttribute("animal", animal);
+        model.addAttribute("historico", intercorrenciaRepository.findByAnimalIdOrderByDataRegistroDesc(id));
+        model.addAttribute("cuidados", cuidadoRepository.findByAnimalIdOrderByDataPrevistaAsc(id));
+        model.addAttribute("active", "buscar");
         return "animal-detalhes";
+    }
+
+    @GetMapping("/{id}/relatorio")
+    public ResponseEntity<byte[]> relatorio(@PathVariable Long id) {
+        Animal animal = repository.findById(id).orElseThrow();
+        StringBuilder relatorio = new StringBuilder();
+        relatorio.append("VET7 - Relatório clínico do equino\n\n");
+        relatorio.append("Animal: ").append(animal.getNome()).append('\n');
+        relatorio.append("Raça: ").append(valor(animal.getRaca())).append('\n');
+        relatorio.append("Sexo: ").append(valor(animal.getSexo())).append('\n');
+        relatorio.append("Registro: ").append(valor(animal.getRegistro())).append('\n');
+        relatorio.append("Proprietário: ").append(valor(animal.getProprietario())).append('\n');
+        relatorio.append("Propriedade: ").append(valor(animal.getPropriedade())).append('\n');
+        relatorio.append("Status atual: ").append(animal.getStatus()).append("\n\n");
+
+        relatorio.append("Cuidados preventivos\n");
+        cuidadoRepository.findByAnimalIdOrderByDataPrevistaAsc(id).forEach(cuidado ->
+                relatorio.append("- ")
+                        .append(cuidado.getTipo())
+                        .append(" | Data: ").append(cuidado.getDataPrevista())
+                        .append(" | Hora: ").append(cuidado.getHoraPrevista())
+                        .append(" | Local: ").append(valor(cuidado.getLocalAtendimento()))
+                        .append(" | Responsável: ").append(valor(cuidado.getResponsavel()))
+                        .append(" | Chegada: ").append(valor(cuidado.getEstimativaChegada()))
+                        .append(" | Status: ").append(cuidado.isConcluido() ? "Concluído" : "Pendente")
+                        .append(" | Observação: ").append(valor(cuidado.getObservacao()))
+                        .append('\n')
+        );
+
+        relatorio.append("\nHistórico clínico\n");
+        intercorrenciaRepository.findByAnimalIdOrderByDataRegistroDesc(id).forEach(intercorrencia ->
+                relatorio.append("- ")
+                        .append(valor(intercorrencia.getTipo()))
+                        .append(" | Gravidade: ").append(valor(intercorrencia.getGravidade()))
+                        .append(" | Responsável: ").append(valor(intercorrencia.getResponsavel()))
+                        .append(" | Registro: ").append(intercorrencia.getDataRegistro())
+                        .append(" | Observação: ").append(valor(intercorrencia.getObservacao()))
+                        .append('\n')
+        );
+
+        byte[] arquivo = relatorio.toString().getBytes(StandardCharsets.UTF_8);
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=relatorio-vet7-" + animal.getId() + ".txt")
+                .contentType(new MediaType("text", "plain", StandardCharsets.UTF_8))
+                .body(arquivo);
     }
 
     @GetMapping("/{id}/intercorrencia/nova")
@@ -101,8 +160,24 @@ public class AnimalController {
         Animal animal = repository.findById(id).orElseThrow();
 
         cuidado.setAnimal(animal);
+        if (cuidado.getResponsavel() == null || cuidado.getResponsavel().isBlank()) {
+            cuidado.setResponsavel("Dr. Belmondo Rodrigues");
+        }
+        if (cuidado.getLocalAtendimento() == null || cuidado.getLocalAtendimento().isBlank()) {
+            cuidado.setLocalAtendimento(valor(animal.getPropriedade()) + " - " + valor(animal.getCidade()));
+        }
+        if (cuidado.getEstimativaChegada() == null || cuidado.getEstimativaChegada().isBlank()) {
+            cuidado.setEstimativaChegada("A definir pela equipe");
+        }
+        if (cuidado.getStatusConfirmacao() == null || cuidado.getStatusConfirmacao().isBlank()) {
+            cuidado.setStatusConfirmacao("Aguardando confirmação da equipe responsável");
+        }
         cuidadoRepository.save(cuidado);
 
         return "redirect:/animais/" + id;
+    }
+
+    private String valor(String valor) {
+        return valor == null || valor.isBlank() ? "-" : valor;
     }
 }

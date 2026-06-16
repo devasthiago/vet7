@@ -15,6 +15,10 @@ public class Intercorrencia {
 
     private String gravidade;
 
+    private String tipo;
+
+    private String responsavel;
+
     private String observacao;
 
     private LocalDateTime dataRegistro;
@@ -44,6 +48,22 @@ public class Intercorrencia {
 
     public void setGravidade(String gravidade) {
         this.gravidade = gravidade;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
+    public String getResponsavel() {
+        return responsavel;
+    }
+
+    public void setResponsavel(String responsavel) {
+        this.responsavel = responsavel;
     }
 
     public String getObservacao() {

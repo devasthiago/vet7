@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Nova Intercorrência - VET7</title>
@@ -21,7 +21,20 @@
             <form th:action="@{'/animais/' + ${animal.id} + '/intercorrencia'}" method="post">
 
                 <div class="mb-3">
-                    <label class="form-label">Sintoma</label>
+                    <label class="form-label">Tipo</label>
+                    <select name="tipo" class="form-select">
+                        <option>Consulta clínica</option>
+                        <option>Suspeita de cólica</option>
+                        <option>Lesão traumática</option>
+                        <option>Alteração comportamental</option>
+                        <option>Complicação esportiva</option>
+                        <option>Exame</option>
+                        <option>Tratamento</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Sintoma principal</label>
                     <input type="text" name="sintoma" class="form-control">
                 </div>
 
@@ -33,6 +46,11 @@
                         <option>Grave</option>
                         <option>Urgência</option>
                     </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Responsável</label>
+                    <input type="text" name="responsavel" class="form-control">
                 </div>
 
                 <div class="mb-4">

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mensagens - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/messages.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Mensagens</strong>
+            <a class="icon-btn" href="/atendimento" aria-label="Novo">+</a>
+        </header>
+
+        <form class="search-box">
+            <input type="search" placeholder="Buscar profissionais, haras ou atendimentos">
+            <span>B</span>
+        </form>
+
+        <div class="section-head">
+            <h2>Comunicacao integrada</h2>
+            <a href="/atendimento">Novo atendimento</a>
+        </div>
+
+        <section class="message-list">
+            <article class="message-card proposal-message" th:if="${novaProposta != null}" data-thread-card th:attr="data-thread-name=${novaProposta.nome},data-thread-text=${novaProposta.texto}">
+                <img class="horse-photo" th:src="${novaProposta.foto}" alt="">
+                <span class="message-info">
+                    <h3 th:text="${novaProposta.nome}">Nova proposta enviada</h3>
+                    <p th:text="${novaProposta.texto}">Comprador e valores da proposta.</p>
+                    <span class="proposal-actions">
+                        <button type="button" data-action="accept">Aceitar</button>
+                        <button type="button" data-action="counter">Contraproposta</button>
+                        <button type="button" data-action="reject">Recusar</button>
+                    </span>
+                </span>
+                <span class="status" th:text="${novaProposta.hora}">Agora</span>
+            </article>
+            <article class="message-card" th:each="mensagem : ${mensagens}" data-thread-card th:attr="data-thread-name=${mensagem.assunto},data-thread-text=${mensagem.texto}">
+                <img class="horse-photo" th:src="${mensagem.animal != null && mensagem.animal.foto != null ? mensagem.animal.foto : '/img/horse-dash-v2.jpg'}" alt="">
+                <span class="message-info">
+                    <h3 th:text="${mensagem.assunto}">Dra. Camila Rocha</h3>
+                    <p th:text="${mensagem.texto}">Retorno confirmado.</p>
+                    <span class="proposal-actions" th:if="${mensagem.tipo == 'Proposta'}">
+                        <button type="button" data-action="accept">Aceitar</button>
+                        <button type="button" data-action="counter">Contraproposta</button>
+                        <button type="button" data-action="reject">Recusar</button>
+                    </span>
+                </span>
+                <span class="status" th:text="${mensagem.status}">Aberta</span>
+            </article>
+        </section>
+
+        <div class="section-head">
+            <h2>Equipe conectada</h2>
+        </div>
+        <section class="panel">
+            <p>Criadores, tratadores, veterinarios, casqueadores e odontologos acompanham o mesmo prontuario, reduzindo perda de informacao no manejo diario.</p>
+            <div class="spec-list">
+                <p th:each="usuario : ${usuarios}">
+                    <span th:text="${usuario.perfil + ':'}">Veterinário:</span>
+                    <strong th:text="${usuario.nome}">Dra. Camila Rocha</strong>
+                </p>
+            </div>
+        </section>
+    </section>
+
+    <section class="thread-panel" data-thread hidden>
+        <header class="topbar">
+            <button class="icon-btn" type="button" data-close-thread>V</button>
+            <strong data-thread-title>Conversa</strong>
+            <span></span>
+        </header>
+        <div class="thread-body" data-thread-body></div>
+    </section>
+
+    <section class="modal-backdrop" data-message-modal hidden>
+        <div class="modal-card">
+            <h2 data-modal-title>Confirmar</h2>
+            <div data-modal-body></div>
+            <div class="modal-actions" data-modal-actions></div>
+        </div>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a class="active" href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Servicos</a>
+            <a class="emergency" href="/atendimento">Emergencia</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

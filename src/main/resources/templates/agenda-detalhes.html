@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalhe do Evento - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css?v=13">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen event-detail-screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/agenda" aria-label="Voltar">V</a>
+            <strong>Evento</strong>
+            <a class="icon-btn" href="/mensagens" aria-label="Mensagens">M</a>
+        </header>
+
+        <article class="hero-card event-hero">
+            <span class="eyebrow" th:text="${classificacao}">Hoje</span>
+            <h1 th:text="${evento.tipo}">Suspeita de cólica</h1>
+            <p th:text="${evento.animal.nome + ' - ' + evento.animal.propriedade}">Dash For Me - Haras São Jorge</p>
+        </article>
+
+        <section class="confirmation-panel event-status-panel">
+            <span class="status warn">Aguardando confirmação</span>
+            <h2 th:text="${evento.statusConfirmacao}">Aguardando confirmação da equipe responsável</h2>
+            <p>A equipe técnica foi notificada e deve confirmar o atendimento com o responsável pelo animal.</p>
+        </section>
+
+        <div class="section-head event-section-head">
+            <h2>Data, hora e local</h2>
+        </div>
+        <section class="panel event-info-panel">
+            <div class="event-info-row">
+                <span>Data</span>
+                <strong th:text="${evento.dataPrevista ?: 'A definir'}">2026-06-15</strong>
+            </div>
+            <div class="event-info-row">
+                <span>Hora</span>
+                <strong th:text="${evento.horaPrevista ?: 'A definir'}">18:20</strong>
+            </div>
+            <div class="event-info-row wide">
+                <span>Local do incidente</span>
+                <strong th:text="${evento.localAtendimento ?: evento.animal.propriedade + ' - ' + evento.animal.cidade}">Baia 04 - Haras São Jorge</strong>
+            </div>
+            <div class="event-info-row wide">
+                <span>Animal</span>
+                <strong th:text="${evento.animal.nome}">Dash For Me</strong>
+            </div>
+        </section>
+
+        <div class="section-head event-section-head">
+            <h2>Responsável profissional</h2>
+        </div>
+        <section class="panel professional-panel event-professional-card">
+            <div class="professional-copy">
+                <span>Profissional responsável</span>
+                <h3 th:text="${evento.responsavel ?: 'Dr. Belmondo Rodrigues'}">Dr. Belmondo Rodrigues</h3>
+                <p>Responsável por confirmar e conduzir o atendimento deste evento.</p>
+            </div>
+        </section>
+
+        <section class="panel event-info-panel single-column">
+            <div class="event-info-row wide">
+                <span>Estimativa de chegada</span>
+                <strong th:text="${evento.estimativaChegada ?: 'A definir pela equipe'}">15 a 25 minutos</strong>
+            </div>
+            <div class="event-info-row wide">
+                <span>Status do evento</span>
+                <strong th:text="${evento.concluido ? 'Concluído' : 'Pendente'}">Pendente</strong>
+            </div>
+            <div class="event-info-row wide">
+                <span>Observações</span>
+                <strong th:text="${evento.observacao ?: 'Sem observações adicionais'}">Animal inquieto.</strong>
+            </div>
+        </section>
+
+        <div class="button-stack event-actions">
+            <a class="primary-btn" href="/mensagens">Abrir conversa com equipe</a>
+            <a class="secondary-btn" th:href="@{/animais/{id}(id=${evento.animal.id})}">Ver prontuário do animal</a>
+        </div>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a class="active" href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Serviços</a>
+            <a class="emergency" href="/atendimento">Emergência</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

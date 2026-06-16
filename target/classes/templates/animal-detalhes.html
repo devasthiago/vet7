@@ -1,237 +1,165 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Ficha do Animal - VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Ficha do Equino - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css?v=15">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/proposal-calculator.js?v=15"></script>
+    <script defer src="/js/fab-menu.js"></script>
 </head>
-<body class="bg-light">
-
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">
-            VET7
-        </span>
-    </div>
-</nav>
-
-<div class="container mt-5">
-
-    <h1 class="mb-4">
-        Ficha do Animal
-    </h1>
-
-    <div class="card shadow mb-4">
-
-        <div class="card-body">
-
-            <h3 th:text="${animal.nome}">
-                Nome do Animal
-            </h3>
-
-            <p>
-                <strong>Raça:</strong>
-                <span th:text="${animal.raca}"></span>
-            </p>
-
-            <p>
-                <strong>Idade:</strong>
-                <span th:text="${animal.idade}"></span> anos
-            </p>
-
-            <p>
-                <strong>Peso:</strong>
-                <span th:text="${animal.peso}"></span> kg
-            </p>
-
-            <p>
-                <strong>Finalidade:</strong>
-                <span th:text="${animal.finalidade}"></span>
-            </p>
-
-        </div>
-
-    </div>
-
-    <div class="row">
-
-        <div class="col-md-4">
-            <div class="card shadow">
-
-                <div class="card-body">
-
-                    <h5>Saúde</h5>
-
-                    <p>
-                        Histórico clínico, vacinas e vermifugação.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
+<body>
+<main class="phone-shell">
+    <section class="detail-screen">
+        <article class="detail-hero animal-detail-hero">
+            <header class="detail-actions">
+                <a class="icon-btn" href="/animais" aria-label="Voltar">V</a>
+                <a class="icon-btn" href="/mensagens" aria-label="Mensagens">M</a>
+            </header>
+            <div class="animal-hero-body">
+                <span class="eyebrow" th:text="${animal.status}">Saudável</span>
+                <div class="animal-title-row">
+                    <div class="animal-title-copy">
+                        <div class="animal-name-line">
+                            <h1 th:text="${animal.nome}">Dash For Me</h1>
+                            <button class="proposal-icon-btn" type="button" data-proposal-toggle aria-label="Enviar proposta" title="Enviar proposta">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M4 12L20 4L16 20L12 14L4 12Z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p th:text="${animal.raca + ' - ' + animal.propriedade + ' - ' + animal.cidade}">Quarto de Milha</p>
+                    </div>
                 </div>
-
             </div>
-        </div>
+        </article>
 
-        <div class="col-md-4">
-            <div class="card shadow">
+        <div class="detail-content animal-detail-content">
+            <section class="summary-panel panel animal-summary-panel">
+                <div><strong th:text="${animal.idade + ' anos'}">9 anos</strong><span>Idade</span></div>
+                <div><strong th:text="${animal.peso + ' kg'}">476 kg</strong><span>Peso</span></div>
+                <div><a class="youtube-link" th:href="${animal.video}" target="_blank" rel="noopener"><strong></strong><span>Vídeo</span></a></div>
+            </section>
 
-                <div class="card-body">
-
-                    <h5>Manejo</h5>
-
-                    <p>
-                        Alimentação, casqueamento e rotina diária.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
+            <section class="proposal-section" data-proposal-panel hidden>
+                <div class="section-head">
+                    <h2>Enviar proposta</h2>
+                    <button type="button" data-proposal-close>Fechar</button>
                 </div>
+                <form class="form-card proposal-card" action="/mensagens" method="get" data-proposal-form>
+                    <input type="hidden" name="animal" th:value="${animal.nome}">
+                    <input type="hidden" name="comprador" value="Rafael Andrade">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="servico">Tipo da proposta</label>
+                            <select id="servico" name="servico">
+                                <option>Cobertura - Sêmen congelado</option>
+                                <option>Monta natural</option>
+                                <option>Compra do animal</option>
+                            </select>
+                        </div>
+                        <div class="price-line compact" data-reference-value th:attr="data-numeric-value=${animal.valorServico ?: 0}">
+                            <span>Valor de referência</span>
+                            <strong th:text="${animal.valorServico != null ? 'R$ ' + #numbers.formatDecimal(animal.valorServico, 1, 'POINT', 2, 'COMMA') : 'Sem referência'}">R$ 5.000,00</strong>
+                        </div>
+                        <div class="two-cols">
+                            <div class="field">
+                                <label for="quantidade">Quantidade</label>
+                                <input id="quantidade" name="quantidade" type="number" min="1" value="1" data-proposal-quantity>
+                            </div>
+                            <div class="field">
+                                <label for="valor">R$ proposta unit.</label>
+                                <input id="valor" name="valor" type="text" th:value="${animal.valorServico ?: 0}" data-proposal-unit>
+                            </div>
+                        </div>
+                        <div class="proposal-total">
+                            <span>Total da proposta</span>
+                            <strong data-proposal-total>1x R$ 5.000,00 = R$ 5.000,00</strong>
+                        </div>
+                        <div class="field">
+                            <label for="observacao-proposta">Mensagem automática</label>
+                            <textarea id="observacao-proposta">Tenho interesse e gostaria de enviar uma proposta formal com meus dados para avaliação do proprietário.</textarea>
+                        </div>
+                    </div>
+                    <button class="primary-btn" type="submit">Enviar proposta</button>
+                </form>
+            </section>
 
+            <div class="section-head">
+                <h2>Informações do animal</h2>
             </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow">
-
-                <div class="card-body">
-
-                    <h5>Intercorrências</h5>
-
-                    <p>
-                        Registro de sintomas e observações.
-                    </p>
-
-                    <span class="badge bg-success">
-                        Em desenvolvimento
-                    </span>
-
+            <section class="panel sale-panel">
+                <div class="spec-list">
+                    <p><span>Pai:</span> <strong th:text="${animal.pai}">Gunner Dun It Again</strong></p>
+                    <p><span>Mãe:</span> <strong th:text="${animal.mae}">Arc Custom ChicOlena</strong></p>
+                    <p><span>Avô materno:</span> <strong th:text="${animal.avoMaterno}">Smart Chic Olena</strong></p>
+                    <p><span>Registro:</span> <strong th:text="${animal.registro}">P240504</strong></p>
+                    <p><span>Sexo:</span> <strong th:text="${animal.sexo}">Macho</strong></p>
+                    <p><span>Pelagem:</span> <strong th:text="${animal.pelagem}">Alazão</strong></p>
+                    <p><span>Grau de sangue:</span> <strong th:text="${animal.grauSangue}">Puro de Origem</strong></p>
+                    <p><span>Nascimento:</span> <strong th:text="${animal.nascimento}">10/10/2015</strong></p>
+                    <p><span>Proprietário:</span> <strong th:text="${animal.proprietario}">Thiago Martins</strong></p>
                 </div>
+            </section>
 
+            <div class="section-head">
+                <h2>Sobre o equino</h2>
             </div>
+            <section class="panel about-panel">
+                <p>Prontuário centralizado com histórico clínico, manejo preventivo e alertas automatizados para reduzir falhas de acompanhamento no haras.</p>
+                <div class="button-stack">
+                    <a class="primary-btn" th:href="@{/atendimento(animalId=${animal.id})}">Registrar atendimento</a>
+                    <a class="secondary-btn" href="/agenda">Ver agenda preventiva</a>
+                    <a class="secondary-btn" th:href="@{'/animais/' + ${animal.id} + '/relatorio'}">Exportar relatório</a>
+                </div>
+            </section>
+
+            <div class="section-head">
+                <h2>Alertas preventivos</h2>
+                <a th:href="@{'/animais/' + ${animal.id} + '/cuidado/novo'}">Novo</a>
+            </div>
+            <section class="event-list">
+                <a class="event-card" th:each="cuidado : ${cuidados}" th:href="@{/agenda/{id}(id=${cuidado.id})}">
+                    <span class="status" th:text="${cuidado.dataPrevista}">Hoje</span>
+                    <span class="event-info">
+                        <h3 th:text="${cuidado.tipo}">Vermifugação</h3>
+                        <p th:text="${(cuidado.responsavel ?: 'Responsável não definido') + ' - ' + (cuidado.concluido ? 'Concluído' : 'Pendente')}">Dash For Me</p>
+                    </span>
+                </a>
+            </section>
+
+            <div class="section-head">
+                <h2>Linha do tempo clínica</h2>
+                <a th:href="@{'/animais/' + ${animal.id} + '/intercorrencia/nova'}">Nova</a>
+            </div>
+            <section class="panel timeline">
+                <article class="timeline-item" th:each="item : ${historico}">
+                    <strong th:text="${(item.tipo ?: item.sintoma) + ' - ' + #temporals.format(item.dataRegistro, 'dd/MM/yyyy HH:mm')}">Consulta clínica</strong>
+                    <p th:text="${item.observacao}">Exame físico sem alterações relevantes.</p>
+                </article>
+            </section>
         </div>
+    </section>
 
-    </div>
-    <div class="card shadow mt-5">
-
-    <div class="card-body">
-
-        <h3 class="mb-4">
-            Histórico de Intercorrências
-        </h3>
-
-        <table class="table table-striped">
-
-            <thead class="table-dark">
-            <tr>
-                <th>Data</th>
-                <th>Sintoma</th>
-                <th>Gravidade</th>
-                <th>Observação</th>
-            </tr>
-            </thead>
-
-            <tbody>
-
-            <tr th:each="intercorrencia : ${animal.intercorrencias}">
-
-                <td th:text="${intercorrencia.dataRegistro}"></td>
-
-                <td th:text="${intercorrencia.sintoma}"></td>
-
-                <td>
-                    <span class="badge bg-danger"
-                          th:text="${intercorrencia.gravidade}">
-                    </span>
-                </td>
-
-                <td th:text="${intercorrencia.observacao}"></td>
-
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-    <div class="card shadow mt-5">
-
-    <div class="card-body">
-
-        <h3 class="mb-4">
-            Cuidados e Lembretes
-        </h3>
-
-        <table class="table table-striped">
-
-            <thead class="table-dark">
-            <tr>
-                <th>Tipo</th>
-                <th>Data Prevista</th>
-                <th>Observação</th>
-                <th>Status</th>
-            </tr>
-            </thead>
-
-            <tbody>
-
-            <tr th:each="cuidado : ${animal.cuidados}">
-                <td th:text="${cuidado.tipo}"></td>
-                <td th:text="${cuidado.dataPrevista}"></td>
-                <td th:text="${cuidado.observacao}"></td>
-                <td>
-                    <span class="badge bg-warning text-dark"
-                          th:if="${!cuidado.concluido}">
-                        Pendente
-                    </span>
-
-                    <span class="badge bg-success"
-                          th:if="${cuidado.concluido}">
-                        Concluído
-                    </span>
-                </td>
-            </tr>
-
-            </tbody>
-
-        </table>
-
-    </div>
-
-</div>
-
-
-
-</div>
-
-    <div class="mt-4">
-
-    <a th:href="@{/animais/{id}/intercorrencia/nova(id=${animal.id})}"
-       class="btn btn-danger">
-        Registrar Intercorrência
-    </a>
-    <a th:href="@{/animais/{id}/cuidado/novo(id=${animal.id})}"
-   class="btn btn-success">
-    Registrar Cuidado
-</a>
-
-
-
-    <a href="/animais" class="btn btn-dark">
-        Voltar
-    </a>
-
-
-</div>
-
-</div>
-
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a class="active" href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Serviços</a>
+            <a class="emergency" href="/atendimento">Emergência</a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

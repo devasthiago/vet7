@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda Preventiva - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Agenda Preventiva</strong>
+            <a class="icon-btn" href="/atendimento" aria-label="Novo">+</a>
+        </header>
+
+        <div class="section-head">
+            <h2>Agenda preventiva</h2>
+            <a href="/mensagens">Equipe</a>
+        </div>
+
+        <section class="panel calendar">
+            <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+            <span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day active-day">15</span><span class="day">16</span>
+            <span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span>
+            <span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day">29</span><span class="day">30</span>
+        </section>
+
+        <div class="section-head">
+            <h2>Próximos cuidados</h2>
+            <a href="/atendimento">Adicionar</a>
+        </div>
+
+        <section class="event-list">
+            <a class="event-card" th:each="evento : ${agenda}" th:href="@{/agenda/{id}(id=${evento.id})}">
+                <span class="status" th:text="${evento.dataPrevista}">Hoje</span>
+                <span class="event-info">
+                    <h3 th:text="${evento.tipo}">Vermifugação</h3>
+                    <p th:text="${evento.animal.nome + ' - ' + (evento.concluido ? 'Concluído' : 'Pendente')}">Dash For Me</p>
+                </span>
+            </a>
+        </section>
+
+        <div class="section-head">
+            <h2>Automação do manejo</h2>
+        </div>
+        <section class="panel">
+            <p>O VET7 organiza lembretes de vacinas, exames, consultas, casqueamento e odontologia, ajudando o criador a agir antes da intercorrência.</p>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a class="active" href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Serviços</a>
+            <a class="emergency" href="/atendimento">Emergência</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>

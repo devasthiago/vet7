@@ -1,73 +1,94 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Animais - VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Buscar Equinos - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/distance.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
 </head>
-<body class="bg-light">
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Buscar Equinos</strong>
+            <a class="icon-btn" href="/agenda" aria-label="Agenda">A</a>
+        </header>
 
-<nav class="navbar navbar-dark bg-dark">
-    <div class="container-fluid">
-        <span class="navbar-brand">
-            VET7
-        </span>
-    </div>
-</nav>
+        <form class="search-box" action="/animais" method="get">
+            <input type="search" name="q" th:value="${busca}" placeholder="Buscar por nome, raça ou haras">
+            <span>B</span>
+        </form>
 
-<div class="container mt-5">
+        <div class="section-head">
+            <h2 th:text="${#lists.size(animais) + ' equinos encontrados'}">Equinos encontrados</h2>
+            <span class="head-actions">
+                <button type="button" data-distance-all>Calcular distancia</button>
+                <a href="/animais/novo">Novo</a>
+            </span>
+        </div>
 
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1>Animais Cadastrados</h1>
-
-        <a href="/animais/novo" class="btn btn-warning">
-            Novo Animal
-        </a>
-    </div>
-
-<table class="table table-striped table-hover shadow">
-
-    <thead class="table-dark">
-    <tr>
-        <th>ID</th>
-        <th>Nome</th>
-        <th>Raça</th>
-        <th>Idade</th>
-        <th>Peso</th>
-        <th>Finalidade</th>
-        <th>Ações</th>
-    </tr>
-    </thead>
-
-    <tbody>
-
-    <tr th:each="animal : ${animais}">
-        <td th:text="${animal.id}"></td>
-        <td th:text="${animal.nome}"></td>
-        <td th:text="${animal.raca}"></td>
-        <td th:text="${animal.idade}"></td>
-        <td th:text="${animal.peso}"></td>
-        <td th:text="${animal.finalidade}"></td>
-
-        <td>
-            <a th:href="@{/animais/{id}(id=${animal.id})}" class="btn btn-sm btn-dark">
-                Ver ficha
+        <section class="animal-list">
+            <a class="animal-card" th:each="animal : ${animais}" th:href="@{/animais/{id}(id=${animal.id})}" data-animal-card th:attr="data-animal-cep=${animal.cep}">
+                <img class="horse-photo" th:src="${animal.foto ?: '/img/horse-dash-v2.jpg'}" alt="">
+                <span class="animal-info">
+                    <h3 th:text="${animal.nome}">Dash For Me</h3>
+                    <p th:text="${animal.idade + ' anos - ' + animal.propriedade}">9 anos - Haras Sao Jorge</p>
+                    <p th:text="${animal.cidade}">Fortaleza - CE</p>
+                </span>
+                <span class="card-side">
+                    <span class="status" th:classappend="${animal.finalidade == 'Matriz'} ? ' matrix' : (${animal.finalidade == 'Potro'} ? ' foal' : '')" th:text="${animal.finalidade}">Garanhao</span>
+                    <span class="distance-value" data-distance-output hidden></span>
+                </span>
             </a>
-        </td>
-    </tr>
+        </section>
 
-    </tbody>
+        <div class="section-head">
+            <h2>Filtros de manejo</h2>
+        </div>
+        <section class="quick-grid">
+            <a class="quick-action" href="/agenda">Vacinas</a>
+            <a class="quick-action" href="/agenda">Casqueamento</a>
+            <a class="quick-action" href="/agenda">Odontologia</a>
+        </section>
+    </section>
 
-</table>
+    <section class="modal-backdrop" data-distance-modal hidden>
+        <form class="modal-card" data-distance-form>
+            <h2>Calcular distancia</h2>
+            <p>Informe o CEP da sua propriedade para estimar a distancia ate o animal.</p>
+            <div class="field">
+                <label for="distance-cep-list">CEP</label>
+                <input id="distance-cep-list" type="text" inputmode="numeric" placeholder="Ex: 60175-175" data-distance-cep>
+            </div>
+            <div class="modal-actions">
+                <button type="submit">Calcular</button>
+                <button type="button" data-distance-cancel>Cancelar</button>
+            </div>
+        </form>
+    </section>
 
-    <a href="/dashboard" class="btn btn-dark mt-3">
-        Voltar
-    </a>
-
-</div>
-
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a class="active" href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Servicos</a>
+            <a class="emergency" href="/atendimento">Emergencia</a>
+        </div>
+    </section>
+</main>
 </body>
 </html>

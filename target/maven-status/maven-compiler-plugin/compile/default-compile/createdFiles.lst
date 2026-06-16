@@ -1,0 +1,8 @@
+br\com\vet7\controller\DataInitializer.class
+br\com\vet7\model\Mensagem.class
+br\com\vet7\repository\MensagemRepository.class
+br\com\vet7\model\Atendimento.class
+br\com\vet7\service\AlertaPreventivoService.class
+br\com\vet7\repository\UsuarioRepository.class
+br\com\vet7\repository\AtendimentoRepository.class
+br\com\vet7\model\Usuario.class

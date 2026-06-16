@@ -1,73 +1,143 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
     <title>Novo Animal - VET7</title>
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
 </head>
-<body class="bg-light">
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/animais" aria-label="Voltar">V</a>
+            <strong>Cadastro do Equino</strong>
+            <span></span>
+        </header>
 
-<div class="container mt-5">
+        <article class="hero-card">
+            <span class="eyebrow">Prontuário completo</span>
+            <h1>Novo animal</h1>
+            <p>Registre identificação, manejo, propriedade e dados comerciais do equino.</p>
+        </article>
 
-    <div class="card shadow">
-
-        <div class="card-body p-5">
-
-            <h1 class="mb-4">
-                Cadastro de Animal
-            </h1>
-
-            <form action="/animais" method="post">
-
-                <div class="mb-3">
-                    <label class="form-label">Nome</label>
-                    <input type="text" name="nome" class="form-control">
+        <form class="form-card" action="/animais" method="post">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="nome">Nome</label>
+                    <input id="nome" type="text" name="nome" required>
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Raça</label>
-                    <input type="text" name="raca" class="form-control">
+                <div class="field">
+                    <label for="raca">Raça</label>
+                    <input id="raca" type="text" name="raca" required>
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Idade</label>
-                    <input type="number" name="idade" class="form-control">
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="idade">Idade</label>
+                        <input id="idade" type="number" name="idade" min="0">
+                    </div>
+                    <div class="field">
+                        <label for="peso">Peso</label>
+                        <input id="peso" type="number" step="0.01" name="peso">
+                    </div>
                 </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Peso</label>
-                    <input type="number" step="0.01" name="peso" class="form-control">
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="sexo">Sexo</label>
+                        <select id="sexo" name="sexo">
+                            <option>Macho</option>
+                            <option>Fêmea</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="finalidade">Finalidade</label>
+                        <select id="finalidade" name="finalidade">
+                            <option>Garanhão</option>
+                            <option>Matriz</option>
+                            <option>Potro</option>
+                            <option>Vaquejada</option>
+                            <option>Esporte</option>
+                            <option>Lazer</option>
+                            <option>Reprodução</option>
+                        </select>
+                    </div>
                 </div>
-
-                <div class="mb-4">
-                    <label class="form-label">Finalidade</label>
-
-                    <select name="finalidade" class="form-select">
-                        <option>Vaquejada</option>
-                        <option>Esporte</option>
-                        <option>Lazer</option>
-                        <option>Reprodução</option>
-                    </select>
+                <div class="field">
+                    <label for="registro">Registro</label>
+                    <input id="registro" type="text" name="registro">
                 </div>
+                <div class="field">
+                    <label for="pelagem">Pelagem</label>
+                    <input id="pelagem" type="text" name="pelagem">
+                </div>
+                <div class="field">
+                    <label for="grauSangue">Grau de sangue</label>
+                    <input id="grauSangue" type="text" name="grauSangue">
+                </div>
+                <div class="field">
+                    <label for="nascimento">Nascimento</label>
+                    <input id="nascimento" type="date" name="nascimento">
+                </div>
+                <div class="field">
+                    <label for="pai">Pai</label>
+                    <input id="pai" type="text" name="pai">
+                </div>
+                <div class="field">
+                    <label for="mae">Mãe</label>
+                    <input id="mae" type="text" name="mae">
+                </div>
+                <div class="field">
+                    <label for="avoMaterno">Avô materno</label>
+                    <input id="avoMaterno" type="text" name="avoMaterno">
+                </div>
+                <div class="field">
+                    <label for="proprietario">Proprietário</label>
+                    <input id="proprietario" type="text" name="proprietario">
+                </div>
+                <div class="field">
+                    <label for="propriedade">Haras/propriedade</label>
+                    <input id="propriedade" type="text" name="propriedade">
+                </div>
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" type="text" name="cidade">
+                    </div>
+                    <div class="field">
+                        <label for="cep">CEP</label>
+                        <input id="cep" type="text" name="cep">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="foto">Foto</label>
+                    <input id="foto" type="text" name="foto" placeholder="/img/horse-dash-v2.jpg">
+                </div>
+                <div class="field">
+                    <label for="video">Vídeo</label>
+                    <input id="video" type="url" name="video">
+                </div>
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="tipoServico">Serviço</label>
+                        <input id="tipoServico" type="text" name="tipoServico" placeholder="Cobertura">
+                    </div>
+                    <div class="field">
+                        <label for="valorServico">Valor</label>
+                        <input id="valorServico" type="number" step="0.01" name="valorServico">
+                    </div>
+                </div>
+            </div>
 
-                <button type="submit" class="btn btn-warning">
-                    Salvar Animal
-                </button>
-
-                <a href="/animais" class="btn btn-dark">
-                    Voltar
-                </a>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</div>
-
+            <div class="button-stack">
+                <button class="primary-btn" type="submit">Salvar animal</button>
+                <a class="secondary-btn" href="/animais">Voltar</a>
+            </div>
+        </form>
+    </section>
+</main>
 </body>
 </html>

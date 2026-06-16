@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Novo Cuidado - VET7</title>
@@ -28,13 +28,41 @@
                         <option>Casqueamento</option>
                         <option>Odontologia</option>
                         <option>Suplementação</option>
+                        <option>Manejo alimentar</option>
+                        <option>Exame periódico</option>
                         <option>Consulta Veterinária</option>
                     </select>
                 </div>
 
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Data Prevista</label>
+                        <input type="date" name="dataPrevista" class="form-control">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Hora Prevista</label>
+                        <input type="time" name="horaPrevista" class="form-control">
+                    </div>
+                </div>
+
                 <div class="mb-3">
-                    <label class="form-label">Data Prevista</label>
-                    <input type="date" name="dataPrevista" class="form-control">
+                    <label class="form-label">Responsável profissional</label>
+                    <input type="text" name="responsavel" class="form-control" placeholder="Ex: Dr. Belmondo Rodrigues">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Local do atendimento/incidente</label>
+                    <input type="text" name="localAtendimento" class="form-control" placeholder="Ex: Baia 04 - Haras São Jorge">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Estimativa de chegada</label>
+                    <input type="text" name="estimativaChegada" class="form-control" placeholder="Ex: 15 a 25 minutos">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Status de confirmação</label>
+                    <input type="text" name="statusConfirmacao" class="form-control" value="Aguardando confirmação da equipe responsável">
                 </div>
 
                 <div class="mb-4">

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Atendimento 24/7 - VET7</title>
+    <meta name="theme-color" content="#052c24">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="apple-touch-icon" href="/img/icon-192.png">
+    <link rel="stylesheet" href="/css/vet7-mobile.css">
+    <script defer src="/js/pwa.js"></script>
+    <script defer src="/js/fab-menu.js"></script>
+</head>
+<body>
+<main class="phone-shell">
+    <section class="screen">
+        <header class="topbar">
+            <a class="icon-btn" href="/" aria-label="Voltar">V</a>
+            <strong>Atendimento 24/7</strong>
+            <a class="icon-btn" href="/mensagens" aria-label="Mensagens">M</a>
+        </header>
+
+        <article class="hero-card">
+            <span class="eyebrow">Emergência e manejo</span>
+            <h1>Registrar atendimento</h1>
+            <p>Acione profissionais, registre sinais clínicos e mantenha o histórico do animal atualizado.</p>
+        </article>
+
+        <div class="section-head">
+            <h2>Solicitação rápida</h2>
+        </div>
+        <form class="form-card" action="/atendimento" method="post">
+            <div class="form-grid">
+                <div class="field">
+                    <label for="animal">Equino</label>
+                    <select id="animal" name="animalId" required>
+                        <option th:each="animal : ${animais}" th:value="${animal.id}" th:selected="${animal.id == animalSelecionadoId}" th:text="${animal.nome}">Dash For Me</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="tipo">Tipo de cuidado</label>
+                    <select id="tipo" name="tipo">
+                        <option>Consulta preventiva</option>
+                        <option>Suspeita de cólica</option>
+                        <option>Vacina ou vermifugação</option>
+                        <option>Casqueamento</option>
+                        <option>Odontologia</option>
+                        <option>Lesão traumática</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" name="prioridade">
+                        <option>Preventivo</option>
+                        <option>Urgente</option>
+                        <option>Emergência</option>
+                    </select>
+                </div>
+                <div class="two-cols">
+                    <div class="field">
+                        <label for="data">Data</label>
+                        <input id="data" name="dataDesejada" type="date">
+                    </div>
+                    <div class="field">
+                        <label for="hora">Hora</label>
+                        <input id="hora" name="horaDesejada" type="time">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="local">Local do incidente</label>
+                    <input id="local" name="localIncidente" type="text" placeholder="Ex: Baia 04 - Haras São Jorge">
+                </div>
+                <div class="field">
+                    <label for="profissional">Profissional responsável</label>
+                    <input id="profissional" name="profissional" type="text" placeholder="Ex: Dr. Belmondo Rodrigues">
+                </div>
+                <div class="field">
+                    <label for="estimativa">Estimativa de chegada</label>
+                    <input id="estimativa" name="estimativaChegada" type="text" placeholder="Ex: 15 a 25 minutos">
+                </div>
+                <div class="field">
+                    <label for="observacao">Observações</label>
+                    <textarea id="observacao" name="sinaisClinicos" placeholder="Descreva sinais clínicos, manejo recente ou orientações do haras"></textarea>
+                </div>
+            </div>
+            <div class="button-stack">
+                <button class="primary-btn" type="submit">Enviar para equipe</button>
+                <a class="secondary-btn" href="/agenda">Ver agenda</a>
+            </div>
+        </form>
+
+        <div class="section-head">
+            <h2>Atendimentos recentes</h2>
+        </div>
+        <section class="event-list">
+            <article class="event-card" th:each="item : ${atendimentos}">
+                <span class="status" th:text="${item.prioridade}">Urgente</span>
+                <span class="event-info">
+                    <h3 th:text="${item.tipo}">Consulta preventiva</h3>
+                    <p th:text="${item.animal.nome + ' - ' + item.status}">Dash For Me - Solicitado</p>
+                </span>
+            </article>
+        </section>
+    </section>
+
+    <nav class="tabbar">
+        <a href="/"><strong>I</strong><span>Inicio</span></a>
+        <a href="/animais"><strong>B</strong><span>Buscar</span></a>
+        <a class="active main-action fab-toggle" href="#" data-fab-toggle><strong>+</strong></a>
+        <a href="/mensagens"><strong>M</strong><span>Mensagens</span></a>
+        <a href="/agenda"><strong>A</strong><span>Agenda</span></a>
+    </nav>
+    <section class="fab-menu" data-fab-menu hidden>
+        <button class="fab-scrim" type="button" data-fab-close></button>
+        <div class="fab-options">
+            <a href="/">Painel do Criador</a>
+            <a href="/atendimento">Serviços</a>
+            <a class="emergency" href="/atendimento">Emergência</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
